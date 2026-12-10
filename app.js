@@ -56,11 +56,11 @@
 
 
   /* simulador: do crédito às chaves (valores de EXEMPLO, a confirmar com a MQS) */
-  var D = { pronta: 500000, custoM2: 3000, cota: 0.8 };
+  var D = { cota: 0.75, custoM2: 3000 }; /* EXEMPLOS: confirmar com a MQS */
   var simCv = $('#casa-sim');
   if (window.THREE && simCv) {
     var casa = window.MQSCasa.criar(simCv, { inicio: 5 });
-    var sCred = $('#s-cred'), sEnt = $('#s-ent');
+    var sCred = $('#s-cred');
     var ETAPAS = ['Terreno e projeto aprovado', 'Fundação', 'Paredes', 'Telhado', 'Portas, janelas e acabamento', 'Chaves na mão'];
     var DESC = [
       'O terreno é medido, o projeto é aprovado na prefeitura e o contrato com a Caixa é assinado.',
@@ -71,29 +71,20 @@
       'Habite-se, cartório e as chaves na sua mão.'];
     var money = function (n) { return n >= 1e6 ? 'R$ ' + (n / 1e6).toFixed(2).replace('.', ',') + ' mi' : 'R$ ' + Math.round(n / 1000) + ' mil'; };
     var pct = function (el) { el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); };
-    var tot = 0, m2 = 0, cred = 0, ent = 0;
     function quartos(a) { return a < 50 ? '1 a 2 quartos' : a < 75 ? '2 quartos' : a < 100 ? '2 a 3 quartos' : a < 130 ? '3 quartos' : '3 quartos e suíte'; }
     function calc() {
-      cred = +sCred.value;
-      var min = Math.ceil(cred * (1 - D.cota) / D.cota / 5000) * 5000;
-      sEnt.min = min;
-      if (+sEnt.value < min) sEnt.value = min;
-      ent = +sEnt.value;
-      tot = cred + ent; m2 = Math.round(tot / D.custoM2 / 5) * 5;
-      $('#v-cred').textContent = money(cred); $('#v-ent').textContent = money(ent);
-      $('#r-total').textContent = money(tot); $('#r-m2').textContent = m2 + ' m²'; $('#r-q').textContent = quartos(m2);
+      var val = +sCred.value, cred = Math.round(val * D.cota / 5000) * 5000, m2 = Math.round(cred / D.custoM2 / 5) * 5;
+      $('#v-cred').textContent = money(val);
+      $('#r-total').textContent = money(cred); $('#r-m2').textContent = m2 + ' m²'; $('#r-q').textContent = quartos(m2);
       $('#selo-m2').innerHTML = '≈ ' + m2 + ' m²<small>casa de exemplo</small>';
-      var mx = Math.max(D.pronta, tot);
-      $('#b-pronta').style.width = D.pronta / mx * 100 + '%'; $('#t-pronta').textContent = money(D.pronta);
-      $('#b-obra').style.width = tot / mx * 100 + '%'; $('#t-obra').textContent = money(tot);
-      $('#dif').textContent = tot < D.pronta
-        ? 'Cerca de ' + money(D.pronta - tot) + ' a menos que uma casa pronta de ' + money(D.pronta) + ' (exemplo), sem contar o terreno se você ainda não tem.'
-        : 'Aqui a obra passa do valor de uma casa pronta de ' + money(D.pronta) + ' (exemplo). Dá pra construir maior ou com mais acabamento.';
-      pct(sCred); pct(sEnt);
+      $('#b-pronta').style.width = '100%'; $('#t-pronta').textContent = money(val);
+      $('#b-obra').style.width = cred / val * 100 + '%'; $('#t-obra').textContent = money(cred);
+      $('#dif').textContent = 'Com esse crédito de exemplo dá pra pensar numa casa de cerca de ' + m2 + ' m². O valor real e o que entra de terreno ou entrada, a MQS calcula com você.';
+      pct(sCred);
       casa.tamanho(Math.max(.62, Math.min(1.3, Math.sqrt(m2 / 105))));
-      $('#cred-wa').href = window.MQS_WA('Oi! Vi o exemplo no site da MQS (crédito de ' + money(cred) + ', obra de uns ' + money(tot) + '). Quero que vocês simulem o meu caso.');
+      $('#cred-wa').href = window.MQS_WA('Oi! Vi o exemplo no site da MQS (casa de ' + money(val) + ', crédito de exemplo ' + money(cred) + '). Quero que vocês simulem o meu caso.');
     }
-    sCred.addEventListener('input', calc); sEnt.addEventListener('input', calc); calc();
+    sCred.addEventListener('input', calc); calc();
 
     /* etapas da obra */
     var chips = $('#et-chips'), leg = $('#leg-etapa'), alvo = 5, cur = 5, tw = 0;

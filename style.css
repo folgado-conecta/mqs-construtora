@@ -40,7 +40,7 @@ svg{display:block}
 .marca{display:block;height:46px;margin-right:auto}
 .lg-h{height:100%;width:auto}
 #menu{display:flex;gap:2px}
-#menu a{font-size:13px;font-weight:500;padding:8px 11px;border-radius:99px;opacity:.82;transition:.2s}
+#menu a{white-space:nowrap;font-size:13px;font-weight:500;padding:8px 11px;border-radius:99px;opacity:.82;transition:.2s}
 #menu a:hover{opacity:1;background:rgba(255,255,255,.07)}
 .hamb{display:none;width:40px;height:40px;position:relative}
 .hamb i{position:absolute;left:9px;right:9px;height:2px;background:var(--cz);transition:.25s}
@@ -129,11 +129,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   .hero{grid-template-columns:1fr;padding-top:84px;gap:0;align-content:start}
   .hero-casa{height:44vh;min-height:300px;margin:0 -20px}
   .cred-grid{grid-template-columns:1fr}
-  .cred-palco{position:relative;top:0;height:46vh}
-  .hamb{display:block}
-  #menu{position:fixed;left:0;right:0;top:64px;flex-direction:column;background:rgba(20,36,57,.98);padding:10px 20px 24px;transform:translateY(-130%);transition:transform .35s;gap:0}
-  #menu.on{transform:none}
-  #menu a{padding:14px 6px;font-size:16px;border-radius:0;border-bottom:1px solid var(--linha)}
+  .cred-palco{position:sticky;top:64px;height:38vh;min-height:250px;z-index:6;background:var(--az2);box-shadow:0 14px 24px -10px rgba(0,0,0,.6)}
   .btn.mini{display:none}
   .desce{display:none}
 }
@@ -203,3 +199,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .contato small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lj);margin-bottom:2px}
 .rod{margin-top:70px;padding-top:22px;border-top:1px solid var(--linha);font-size:12px;opacity:.5}
 @media(max-width:960px){.passos,.cards,.galeria,.valores{grid-template-columns:1fr}.contato{grid-template-columns:1fr}.contato ul{grid-template-columns:1fr}}
+
+@media(max-width:1180px){
+  .hamb{display:block}
+  #menu{position:fixed;left:0;right:0;top:64px;flex-direction:column;background:#142439;padding:10px clamp(16px,3vw,40px) 24px;transform:translateY(-130%);transition:transform .35s;gap:0}
+  #menu.on{transform:none}
+  #menu a{padding:14px 6px;font-size:16px;border-radius:0;border-bottom:1px solid var(--linha)}
+}

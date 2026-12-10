@@ -26,3 +26,4 @@ Azul `#1C314C`, cinza `#E6E6E6`, laranja `#FF9933`. Fonte: Poppins nos textos. A
 ## Estado (10/12)
 Todas as seções montadas: abertura, herói, Do crédito às chaves (simulador de exemplo), Como funciona (6 passos + quiz), Serviços, Dúvidas, Obras (espaços de foto), Quem somos (texto base), Contato.
 Falta do cliente: fotos reais, cidade, CNPJ/CREA, tempo de empresa, base dos "30%", prazos, confirmar WhatsApp/e-mail, domínio.
+- Confirmar com a MQS: o percentual da Caixa (exemplo do site: 75%) vale sobre a avaliação do imóvel pronto ou sobre o orçamento da obra? Terreno entra como entrada? Custo por m² (exemplo: R$ 3.000).
