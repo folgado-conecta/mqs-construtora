@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MQS Construtura | Construa sua casa com crédito aprovado</title>
+<meta name="description" content="A MQS cuida do financiamento da Caixa, do projeto, da prefeitura, da obra e da entrega das chaves. Veja quanto de casa cabe no seu crédito.">
+<meta name="theme-color" content="#1C314C">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ABERTURA -->
+<div id="ent" aria-label="Abertura">
+  <div class="ent-grade"></div>
+  <div class="ent-lg" id="ent-lg"></div>
+  <button class="ent-pular" id="ent-pular" type="button">pular</button>
+</div>
+
+<header id="top">
+  <a class="marca" href="#inicio" aria-label="MQS Construtura"><svg class="lg-h" id="lg-top" viewBox="1690 590 900 700" aria-hidden="true"></svg></a>
+  <nav id="menu">
+    <a href="#credito">Do crédito às chaves</a>
+    <a href="#passos">Como funciona</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a href="#obras">Obras</a>
+    <a href="#quem">Quem somos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="btn btn-wa mini" data-wa="Oi, vim pelo site da MQS e quero entender como funciona.">WhatsApp</a>
+  <button id="hamb" class="hamb" type="button" aria-label="Abrir menu"><i></i><i></i></button>
+</header>
+
+<main>
+  <!-- INÍCIO -->
+  <section id="inicio" class="hero">
+    <div class="grade"></div>
+    <div class="hero-txt">
+      <span class="tag">Construção e soluções imobiliárias</span>
+      <h1>Sua casa começa no <em>crédito</em> e termina na <em>chave</em>.</h1>
+      <p>A MQS cuida do financiamento, do projeto, da prefeitura, do cartório e da obra. Você só acompanha e escolhe o dia da mudança.</p>
+      <div class="hero-bt">
+        <a class="btn btn-lj" href="#credito">Ver quanto de casa cabe no meu crédito</a>
+        <a class="btn btn-linha" data-wa="Oi, vim pelo site da MQS e quero entender como funciona.">Falar com a MQS</a>
+      </div>
+      <ul class="chips"><li>Crédito Caixa</li><li>Projeto</li><li>Obra</li><li>Chaves</li></ul>
+    </div>
+    <div class="hero-casa"><canvas id="casa-hero" aria-label="Casa em linhas se montando"></canvas></div>
+    <a class="desce" href="#credito" aria-label="Descer"><i></i></a>
+  </section>
+
+  <!-- DO CRÉDITO ÀS CHAVES (estrela) -->
+  <section id="credito" class="sec cred">
+    <div class="sh">
+      <span class="tag">Do crédito às chaves</span>
+      <h2>Veja como o <em>crédito</em> vira casa</h2>
+      <p class="sub">Um exemplo pra você entender a lógica. Mexa nas barras e veja a casa mudar. A simulação do seu caso a MQS faz com você.</p>
+    </div>
+    <div class="cred-grid">
+      <div class="cred-palco">
+        <canvas id="casa-sim" aria-label="Casa que muda de tamanho conforme o crédito"></canvas>
+        <div class="selo" id="selo-m2"></div>
+        <div class="legenda" id="leg-etapa"></div>
+      </div>
+      <div class="cred-painel">
+        <div class="campo">
+          <label for="s-cred">Crédito de exemplo <b id="v-cred"></b></label>
+          <input type="range" id="s-cred" min="100000" max="400000" step="5000" value="300000">
+        </div>
+        <div class="campo">
+          <label for="s-ent">Entrada de exemplo: terreno ou dinheiro <b id="v-ent"></b></label>
+          <input type="range" id="s-ent" min="25000" max="300000" step="5000" value="75000">
+          <p class="dica">A Caixa financia até 80% da obra, então a entrada mínima é 25% do crédito. Terreno que você já tem conta como entrada.</p>
+        </div>
+        <div class="res">
+          <div><small>Obra total</small><b id="r-total"></b></div>
+          <div><small>Casa de cerca de</small><b id="r-m2"></b></div>
+          <div><small>Pensando em</small><b id="r-q"></b></div>
+        </div>
+        <div class="comp">
+          <div class="barra"><span>Casa pronta na cidade (exemplo)</span><i><u id="b-pronta"></u></i><em id="t-pronta"></em></div>
+          <div class="barra lj"><span>Construindo com a MQS</span><i><u id="b-obra"></u></i><em id="t-obra"></em></div>
+          <p class="dif" id="dif"></p>
+        </div>
+        <div class="etapas">
+          <div class="et-chips" id="et-chips"></div>
+          <button class="btn btn-linha" id="et-play" type="button">▶ Ver a obra subir</button>
+        </div>
+        <a class="btn btn-lj" id="cred-wa" target="_blank" rel="noopener">Pedir a simulação do meu caso</a>
+        <p class="aviso">Números de exemplo, só pra explicar como funciona. A análise de crédito, a simulação e a papelada do seu caso a MQS faz junto com a Caixa. Valores reais dependem da análise, da avaliação do imóvel e do orçamento da obra.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="passos" class="sec alt">
+    <div class="sh"><span class="tag">Como funciona</span><h2>6 passos. A <em>burocracia</em> fica com a MQS.</h2>
+      <p class="sub">Do primeiro papo até a chave na mão. Toque em cada passo e veja o que é com você e o que é com a gente.</p></div>
+    <div class="passos" id="passos-l"></div>
+    <div class="quiz" id="quiz">
+      <div class="quiz-h"><span class="tag">Meu crédito dá?</span><h3>3 perguntas pra ter uma ideia do seu caminho</h3>
+        <p class="sub">Não é análise de crédito e não promete aprovação. É só pra você entender por onde começar. A análise de verdade a MQS faz com você.</p></div>
+      <div class="quiz-c" id="quiz-c"></div>
+    </div>
+  </section>
+
+
+  <!-- SERVIÇOS -->
+  <section id="servicos" class="sec">
+    <div class="sh"><span class="tag">Serviços</span><h2>Tudo que você precisa, <em>num lugar só</em></h2></div>
+    <div class="cards">
+      <article class="card"><i>01</i><h3>Financiamento</h3><p>Aquisição de terreno e construção pela Caixa. A MQS cuida da simulação, dos documentos e do acompanhamento até a liberação.</p></article>
+      <article class="card"><i>02</i><h3>Construção</h3><p>Da base até a entrega das chaves. Projeto, cartório, prefeitura e obra, tudo com a mesma equipe.</p></article>
+      <article class="card"><i>03</i><h3>Incorporação</h3><p>Pra quem quer investir ou desenvolver um empreendimento. Conversa com a gente pra ver o que faz sentido.</p></article>
+    </div>
+  </section>
+
+
+  <!-- DÚVIDAS -->
+  <section id="duvidas" class="sec alt">
+    <div class="sh"><span class="tag">Dúvidas</span><h2>As perguntas que <em>todo mundo</em> faz</h2></div>
+    <div class="faq" id="faq">
+      <details><summary>Preciso ter o terreno?</summary><p>Não necessariamente. Se você já tem, ele entra como parte da entrada. Se não tem, a MQS explica como incluir a compra do terreno no financiamento. Isso depende do seu caso.</p></details>
+      <details><summary>Quanto de crédito eu consigo?</summary><p>Depende da sua renda, da sua idade e do seu histórico. Como regra geral, a Caixa limita a parcela a 30% da renda da família. Quem faz a simulação do seu caso é a MQS, junto com a Caixa.</p></details>
+      <details><summary>A Caixa financia a obra inteira?</summary><p>Em geral financia até 80% do valor da obra. O resto é a entrada, e o terreno que você já tem conta nela.</p></details>
+      <details><summary>O dinheiro cai tudo de uma vez?</summary><p>Não. O dinheiro é liberado por etapas, conforme a obra avança e a Caixa confere. Por isso a obra é acompanhada de perto.</p></details>
+      <details><summary>Construir sai mais barato que comprar pronta?</summary><p>Em muitos casos sim, porque você paga o custo da obra e não a margem de uma casa pronta. Mas depende do terreno, do projeto e do acabamento. A MQS mostra os números do seu caso.</p></details>
+      <details><summary>Tem outros custos além da obra?</summary><p>Tem. Projeto, documentação, cartório, imposto de transmissão e taxas do financiamento. A MQS lista tudo no começo, pra você não levar susto.</p></details>
+      <details><summary>Quanto tempo leva?</summary><p>Varia com o projeto e com a liberação do crédito. A MQS passa um prazo real depois de ver o seu caso.</p></details>
+      <details><summary>Como começo?</summary><p>Chama a MQS no WhatsApp. Você conta sua situação e a equipe faz a simulação. Sem compromisso.</p></details>
+    </div>
+  </section>
+
+
+  <!-- OBRAS E PROJETOS -->
+  <section id="obras" class="sec">
+    <div class="sh"><span class="tag">Obras e projetos</span><h2>Casas que <em>saíram do papel</em></h2></div>
+    <div class="galeria">
+      <figure class="foto"><span>Espaço pra foto da obra</span></figure>
+      <figure class="foto"><span>Espaço pra foto da obra</span></figure>
+      <figure class="foto"><span>Espaço pra foto da obra</span></figure>
+    </div>
+    <p class="nota">As fotos reais das obras da MQS entram aqui assim que a empresa enviar.</p>
+  </section>
+
+
+  <!-- QUEM SOMOS -->
+  <section id="quem" class="sec alt">
+    <div class="sh"><span class="tag">Quem somos</span><h2>MQS Construtura e <em>Soluções Imobiliárias</em></h2>
+      <p class="sub">A gente ajuda quem quer a casa própria a construir de um jeito acessível: do crédito à chave, sem você precisar entender de burocracia.</p></div>
+    <ul class="valores">
+      <li><b>Do crédito à chave</b><span>Uma equipe só cuida de tudo.</span></li>
+      <li><b>Papo claro</b><span>Você sabe o que está pagando e por quê.</span></li>
+      <li><b>Obra acompanhada</b><span>Cada etapa conferida até a entrega.</span></li>
+    </ul>
+    <p class="nota">Em breve: foto da equipe, tempo de empresa e registro profissional, quando a MQS enviar.</p>
+  </section>
+
+
+  <!-- CONTATO -->
+  <section id="contato" class="sec">
+    <div class="sh"><span class="tag">Contato</span><h2>Vamos conversar sobre <em>o seu caso</em>?</h2>
+      <p class="sub">Conta sua situação e a MQS faz a simulação com você. Sem compromisso.</p></div>
+    <div class="contato">
+      <a class="btn btn-wa" data-wa="Oi, vim pelo site da MQS e quero entender como funciona.">Chamar no WhatsApp</a>
+      <ul>
+        <li><small>WhatsApp</small>(27) 9 9748-6731</li>
+        <li><small>Instagram</small>@mqsconstrutora</li>
+        <li><small>E-mail</small>contato@mqs.com.br</li>
+        <li><small>Endereço</small>Av. Venâncio Flores, 1258, sala 02</li>
+      </ul>
+    </div>
+    <footer class="rod">© MQS Construtura e Soluções Imobiliárias. Valores e prazos são exemplos e dependem de análise de crédito.</footer>
+  </section>
+</main>
+
+<a class="wa-fixo" data-wa="Oi, vim pelo site da MQS e quero entender como funciona." aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" d="M4 20l1.2-4.2A8 8 0 1 1 8.300 19z"/><path fill="#fff" d="M9 8.500c.3 2.600 2.800 5.200 5.800 6.200l1.200-1.400-1.800-1-.8.800c-1-.4-2-1.400-2.400-2.400l.8-.8-1-1.800z"/></svg></a>
+
+<script src="lib/three.min.js"></script>
+<script src="logo.js"></script>
+<script src="casa.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
