@@ -193,10 +193,6 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .valores b{display:block;font-size:18px}
 .valores span{font-size:14px;opacity:.8}
 /* contato */
-.contato{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:start}
-.contato ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}
-.contato li{font-weight:600}
-.contato small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lj);margin-bottom:2px}
 .rod{margin-top:70px;padding-top:22px;border-top:1px solid var(--linha);font-size:12px;opacity:.5}
 @media(max-width:960px){.passos,.cards,.galeria,.valores{grid-template-columns:1fr}.contato{grid-template-columns:1fr}.contato ul{grid-template-columns:1fr}}
 
@@ -206,3 +202,20 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   #menu.on{transform:none}
   #menu a{padding:14px 6px;font-size:16px;border-radius:0;border-bottom:1px solid var(--linha)}
 }
+
+/* contato */
+.contato{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:880px}
+.cc{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--linha);background:rgba(255,255,255,.04);border-radius:14px;transition:transform .2s,border-color .2s,background .2s}
+.cc:hover{transform:translateY(-3px);border-color:var(--lj);background:rgba(255,153,51,.07)}
+.ci{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,153,51,.14)}
+.ci svg{width:24px;height:24px;fill:none;stroke:var(--lj);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ct{flex:1;min-width:0}
+.ct small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lj);margin-bottom:2px}
+.ct b{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.ca{font-size:20px;color:var(--lj);opacity:.7}
+.cc-wa{background:#1fae5b;border-color:#1fae5b}
+.cc-wa:hover{background:#25c06a;border-color:#25c06a}
+.cc-wa .ci{background:rgba(255,255,255,.2)}
+.cc-wa .ci svg{stroke:#fff}
+.cc-wa small,.cc-wa .ca{color:#fff;opacity:.9}
+@media(max-width:700px){.contato{grid-template-columns:1fr}}
